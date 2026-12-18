@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice agent for EspoCRM</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="intro">
+        <h1>Schedule a call by voice</h1>
+        <p class="lede">
+          A voice agent that operates the live EspoCRM demo in a real browser, which you can watch
+          below.
+        </p>
+        <ol class="workflow">
+          <li>Say who you want to call, for example <q>I want to call someone from Irving</q>.</li>
+          <li>It finds the company and asks which one if there is more than one match.</li>
+          <li>It opens the account and picks the contact, or asks you to choose.</li>
+          <li>
+            It fills in Schedule Call: planned, outbound, 15 minutes unless you say otherwise.
+          </li>
+          <li>It reads the call back and saves only after you say yes.</li>
+          <li>It checks the saved call in the CRM and highlights it on the calendar.</li>
+        </ol>
+        <div class="controls">
+          <button id="start" type="button" hidden>Start again</button>
+          <button id="talk" type="button" class="talk" hidden>Hold to talk (Space)</button>
+          <p id="status" role="status">Connecting…</p>
+        </div>
+        <p class="note">
+          Hold Space while you speak and let go when you are done. You can interrupt the agent at
+          any time: correct a name, change the time or ask a question. Uses your microphone; works
+          best in Chrome or Edge.
+        </p>
+        <p class="note">
+          How it works: <a href="technical-notes.pdf" target="_blank">technical notes (PDF)</a> ·
+          <a href="https://github.com/avjaz/espocrm-voice-agent" target="_blank" rel="noopener"
+            >source on GitHub ↗</a
+          >
+        </p>
+      </div>
+      <aside class="profile" aria-label="About the builder">
+        <img class="headshot" src="headshot.jpg" alt="Mark Beavis" width="96" height="96" />
+        <div>
+          <p class="profile-name">Mark Beavis</p>
+          <p class="profile-role">Software Engineer</p>
+          <ul class="profile-links">
+            <li><a href="mailto:markbeavis@orcon.net.nz">markbeavis@orcon.net.nz</a></li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/mark-beavis-38a828a9/"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn ↗</a
+              >
+            </li>
+            <li><a href="https://github.com/avjaz" target="_blank" rel="noopener">GitHub ↗</a></li>
+          </ul>
+        </div>
+      </aside>
+    </header>
+    <main>
+      <section class="viewer" aria-label="CRM browser">
+        <div id="placeholder">The CRM browser will appear here.</div>
+        <img id="screen" alt="Live view of the CRM browser" hidden />
+      </section>
+      <aside>
+        <h2>Conversation</h2>
+        <ol id="transcript" aria-live="polite"></ol>
+        <p id="hearing" class="hearing"></p>
+        <form id="typed" hidden>
+          <input id="typed-text" type="text" placeholder="Or type here" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+        <h2>Actions</h2>
+        <ol id="actions"></ol>
+      </aside>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

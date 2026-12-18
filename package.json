@@ -1,0 +1,47 @@
+{
+  "name": "cedric-espo-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice-guided agent that schedules a call in the EspoCRM demo (browser layer).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "smoke": "tsx src/entrypoints/main.ts",
+    "chat": "tsx src/entrypoints/chat.ts",
+    "build:web": "esbuild src/web/client.ts --bundle --format=esm --target=es2022 --minify --outfile=public/app.js",
+    "serve": "pnpm build:web && tsx src/entrypoints/serve.ts",
+    "test:unit": "vitest run --coverage",
+    "test:it": "vitest run --config vitest.it.config.ts",
+    "notes": "tsx src/entrypoints/notes-pdf.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.22.0",
+    "@fastify/static": "11.0.0",
+    "@fastify/websocket": "11.3.8",
+    "fastify": "5.12.10",
+    "pino": "10.4.0",
+    "playwright": "1.66.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "10.6.0",
+    "@types/node": "26.6.12",
+    "@types/ws": "8.18.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "fishery": "2.4.0",
+    "jiti": "2.7.0",
+    "marked": "18.4.2",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2",
+    "vitest-mock-extended": "6.0.1",
+    "ws": "8.23.3"
+  }
+}
