@@ -4,13 +4,17 @@ Mark Beavis · markbeavis@orcon.net.nz · December 2026 · Source: [github.com/a
 
 ## What it does
 
-One workflow, end to end, on the public EspoCRM demo: _"I want to call someone from &lt;company&gt;."_ The agent finds the account (and asks which one if there are several), picks the contact, opens **Schedule Call**, fills it in (planned, outbound, 15 minutes unless told otherwise), reads the form back and saves only after a spoken yes. It then re-reads the saved call through the CRM's API, opens the calendar on that day and highlights the entry. You watch the real browser the whole time, and you can talk over the agent to correct it or ask a question.
+This prototype demonstrates one workflow from the EspoCRM app.
+
+In this case it enables a user to schedule a call with existing contact via voice dictation. The agent finds the account (and asks which one if there are several), picks the contact, opens **Schedule Call**, fills it in (planned, outbound, 15 minutes unless told otherwise), reads the form back and saves only after confirmation from the user.
+
+It then re-reads the saved call through the CRM's API, opens the calendar on that day and highlights the entry. You watch the real browser the whole time, and you can talk over the agent to correct it or ask a question.
 
 ## Stack
 
 | Part        | Choice                                                                                                                                                                                    |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language    | TypeScript (strict), Node. Unit tested with Vitest at 100% line and branch coverage per file; collaborators injected and mocked by type.                                                  |
+| Language    | TypeScript (strict), Node. Unit tested with Vitest at 100% line and branch coverage.                                                                                                      |
 | Agent model | Claude Haiku 5.5 through the Anthropic Messages API, with tool use. A hand-written tool loop (not a framework) so interruptions can be handled between steps. Prompt caching on.          |
 | Browser     | Playwright driving headless Chromium on the server, logged in to the demo as the shared user.                                                                                             |
 | Viewing     | Chrome DevTools Protocol screencast (`Page.startScreencast`), JPEG frames pushed to the page over a websocket.                                                                            |
@@ -19,17 +23,6 @@ One workflow, end to end, on the public EspoCRM demo: _"I want to call someone f
 | Hosting     | Google Cloud Run: one container (Microsoft's Playwright image plus the Node server), one session at a time, 15-minute session limit, scales to zero. The API key lives in Secret Manager. |
 
 Why this mix: the brief is a prototype, so I kept the running cost near zero. Browser speech is free, and Haiku costs well under a cent a session. The cost is voice quality and Chrome being the best browser for it; a realtime speech model would be the first upgrade.
-
-## How it fits together
-
-```
-Reviewer's Chrome                     Cloud Run container
- mic ─ SpeechRecognition ─ text ──ws──▶ Conversation (Claude tool loop)
- speaker ◀─ speechSynthesis ◀─ text ──ws──┤        │ tool calls
- <img> ◀──────── JPEG frames ───────ws──┤        ▼
-                                        Tool layer ─▶ CRM pages ─▶ Playwright ─▶ Chromium
-                                                                         └─ CDP screencast
-```
 
 ## How the agent reads the interface
 
@@ -64,6 +57,6 @@ A turn is speech recognition, a Haiku call and a browser step. To keep it from f
 ## Known limits
 
 - Best in Chrome; Firefox has no speech recognition. Voice quality is the browser's.
-- Push to talk rather than open-mic barge-in, to stop the agent hearing itself through speakers.
+- Push to talk rather than open-mic, to stop the agent hearing itself through speakers.
 - Times are UTC, as the demo shows them. One reviewer at a time; others get a "busy" message.
 - The demo is shared and reset daily, so test records may disappear.
